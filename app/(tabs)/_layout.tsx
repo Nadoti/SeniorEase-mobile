@@ -1,33 +1,66 @@
+import { useAccessibility } from '@/src/core/providers/AccessibilityProvider';
+import { useTheme } from '@/src/core/providers/ThemeProvider';
+import { touchableMinSize } from '@/src/core/styles/tokens';
 import { Tabs } from 'expo-router';
-import React from 'react';
-
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { Bell, ClipboardList, Home, Settings } from 'lucide-react-native';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
+  const { theme } = useTheme();
+  const { fontSize } = useAccessibility();
 
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
         headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
+        tabBarStyle: {
+          backgroundColor: theme.tabBar,
+          borderTopColor: theme.tabBarBorder,
+          borderTopWidth: 1,
+          height: 80,
+          paddingBottom: 12,
+          paddingTop: 8,
+        },
+        tabBarActiveTintColor: theme.primary,
+        tabBarInactiveTintColor: theme.icon,
+        tabBarLabelStyle: {
+          fontSize: fontSize('xs'),
+          fontWeight: '600',
+        },
+        tabBarItemStyle: {
+          minHeight: touchableMinSize,
+        },
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: 'Início',
+          tabBarIcon: ({ color, size }) => <Home color={color} size={size} />,
+          tabBarAccessibilityLabel: 'Tela Inicial',
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="tasks"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'Tarefas',
+          tabBarIcon: ({ color, size }) => <ClipboardList color={color} size={size} />,
+          tabBarAccessibilityLabel: 'Organizador de Tarefas',
+        }}
+      />
+      <Tabs.Screen
+        name="reminders"
+        options={{
+          title: 'Lembretes',
+          tabBarIcon: ({ color, size }) => <Bell color={color} size={size} />,
+          tabBarAccessibilityLabel: 'Lembretes',
+        }}
+      />
+      <Tabs.Screen
+        name="settings"
+        options={{
+          title: 'Ajustes',
+          tabBarIcon: ({ color, size }) => <Settings color={color} size={size} />,
+          tabBarAccessibilityLabel: 'Configurações e Personalização',
         }}
       />
     </Tabs>

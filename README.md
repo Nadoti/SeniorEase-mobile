@@ -1,50 +1,62 @@
-# Welcome to your Expo app 👋
+# SeniorEase Mobile 💙
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+SeniorEase é um aplicativo mobile focado em acessibilidade para o público sênior, construído com **React Native** e **Expo**. O design system e a interface foram arquitetados seguindo a metodologia **Feature-Sliced Design (FSD)**, garantindo manutenibilidade e escalabilidade.
 
-## Get started
+## 📱 Principais Funcionalidades
 
-1. Install dependencies
+- **Acessibilidade Nativa:** Layout responsivo focado em escalas de fontes dinâmicas, alvos de toque estendidos (48dp+) e contraste aprimorado.
+- **Filtros de Cor Visuais:** Modos de simulação para daltonismo (Protanopia, Deuteranopia, Tritanopia) e Acromatopsia.
+- **Gerenciador de Tarefas e Lembretes:** Criação de afazeres diários e médicos com histórico motivacional.
+- **Feedback Multimodal:** Uso constante do Haptic Feedback (vibrações) para retorno de ações.
+- **Arquitetura FSD:** Divisão clara entre `app` (rotas) e `src` (shared, entities, features, core).
 
+---
+
+## 🛠️ Pré-requisitos
+
+Certifique-se de que sua máquina possui as seguintes ferramentas instaladas:
+- [Node.js](https://nodejs.org/) (Versão 18 ou superior)
+- [npm](https://www.npmjs.com/) ou [yarn](https://yarnpkg.com/)
+- Aplicativo **Expo Go** instalado no seu dispositivo físico (iOS ou Android), celular ou **Emulador** configurado.
+
+---
+
+## 🚀 Como Inicializar o Projeto Localmente
+
+1. **Instale as dependências do projeto:**
+   Na raiz do projeto, abra seu terminal e execute:
    ```bash
    npm install
    ```
 
-2. Start the app
-
+2. **Inicie o servidor de desenvolvimento do Expo:**
+   Após a instalação ser concluída com sucesso, execute:
    ```bash
    npx expo start
    ```
+   *(Caso encontre algum erro de cache antigo, inicie usando `npx expo start -c`)*
 
-In the output, you'll find options to open the app in a
+3. **Abra o aplicativo:**
+   - **Dispositivo Físico:** Abra o aplicativo de Câmera (iOS) ou o Expo Go (Android) e escaneie o **QR Code** gerado no terminal.
+   - **Emulador iOS:** Pressione a tecla `i` no terminal rodando para abrir no simulador do Xcode.
+   - **Emulador Android:** Pressione a tecla `a` no terminal rodando para abrir no emulador do Android Studio.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+---
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## 🧪 Como Rodar os Testes
 
-## Get a fresh project
+O projeto vem configurado com **Jest** e **React Native Testing Library**, protegendo toda a lógica de negócios central (`hooks` como `useTasks` e `useReminders`) e os componentes do Micro-Design System (`Text`, `Button`, `RadioCard`).
 
-When you're ready, run:
-
+Para executar a validação da suíte de testes:
 ```bash
-npm run reset-project
+npm test
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## 📂 Estrutura de Pastas (FSD)
 
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- `app/` -> Onde o **Expo Router** trabalha. Ficam as páginas base e navegação por abas.
+- `src/` -> As regras do App em modelo FSD.
+  - `core/` -> Provedores globais (Tema, Auth, Acessibilidade) e tokens de CSS.
+  - `entities/` -> Tipos e definições de domínio de dados.
+  - `features/` -> Lógica e formulários (Regras de negócio de Tarefas e Lembretes).
+  - `shared/` -> Design System base (UI isolada) e Libs estruturais (Testes, Haptics).
